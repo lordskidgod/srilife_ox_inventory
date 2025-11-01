@@ -2,6 +2,10 @@ $mainColor: #22232c;
 $textColor: #c1c2c5;
 $mainFont: Roboto;
 
+$accentColor: #00519d;
+$accentColorHover: lighten($accentColor, 8%);
+$accentColorActive: darken($accentColor, 6%);
+
 $secondaryColor: rgba(12, 12, 12, 0.4);
 $secondaryColorHighlight: #33343F;
 $secondaryColorLight: rgba(0, 0, 0, 0.5);
@@ -80,11 +84,13 @@ input[type='number']::-webkit-outer-spin-button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  transition: background-color 150ms ease, color 150ms ease;
   &:active {
     transform: none;
   }
   &:hover {
-    background-color: $secondaryColorHighlight;
+    background-color: rgba($accentColor, 0.2);
+    color: #fff;
     cursor: pointer;
   }
 }
@@ -137,26 +143,29 @@ button:active {
   }
 
   .inventory-control-input {
-    transition: 200ms;
+    transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
     padding: 16px 8px;
     border-radius: 2.5%;
     font-family: $mainFont;
     font-size: 16px;
     text-align: center;
     outline: none;
-    border: none;
+    border: 1px solid rgba($accentColor, 0.35);
     color: #fff;
-    background-color: $secondaryColor;
+    background-color: rgba($accentColor, 0.08);
+    box-shadow: 0 4px 12px rgba($accentColor, 0.18);
     &:focus-within {
-      background-color: $secondaryColorDark;
+      background-color: rgba($accentColor, 0.16);
+      border-color: rgba($accentColor, 0.75);
+      box-shadow: 0 6px 18px rgba($accentColor, 0.35);
     }
   }
 
   .inventory-control-button {
     font-size: 14px;
     color: #fff;
-    background-color: $secondaryColor;
-    transition: 200ms;
+    background-color: $accentColor;
+    transition: background-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
     padding: 12px 8px;
     border-radius: 2.5%;
     border: none;
@@ -164,8 +173,17 @@ button:active {
     font-family: $mainFont;
     width: 100%;
     font-weight: 500;
+    box-shadow: 0 12px 24px rgba($accentColor, 0.28);
+    letter-spacing: 0.08em;
     &:hover {
-      background-color: $secondaryColorDark;
+      background-color: $accentColorHover;
+      box-shadow: 0 16px 32px rgba($accentColor, 0.35);
+      transform: translateY(-1px);
+    }
+    &:active {
+      background-color: $accentColorActive;
+      transform: translateY(1px);
+      box-shadow: 0 8px 16px rgba($accentColor, 0.28);
     }
   }
 }
@@ -183,6 +201,10 @@ button:active {
   padding: 16px;
   border-radius: 4px;
   gap: 16px;
+  border: 1px solid rgba($accentColor, 0.25);
+  box-shadow: 0 20px 40px rgba($accentColor, 0.25);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .useful-controls-dialog-overlay {
@@ -206,8 +228,10 @@ button:active {
   align-items: center;
   border-radius: 4px;
   fill: $textColor;
+  transition: background-color 150ms ease, fill 150ms ease;
   &:hover {
-    background-color: $secondaryColorHighlight;
+    background-color: rgba($accentColor, 0.2);
+    fill: #fff;
     cursor: pointer;
   }
 }
@@ -238,10 +262,18 @@ button:active {
   align-items: center;
   fill: white;
   border-radius: 5% !important;
-  background-color: $secondaryColor !important;
+  background-color: $accentColor !important;
+  box-shadow: 0 12px 24px rgba($accentColor, 0.32);
   &:hover {
-    background-color: $secondaryColorDark !important;
+    background-color: $accentColorHover !important;
+    box-shadow: 0 16px 32px rgba($accentColor, 0.4);
     cursor: pointer;
+    transform: translateY(-1px);
+  }
+  &:active {
+    background-color: $accentColorActive !important;
+    box-shadow: 0 10px 20px rgba($accentColor, 0.3);
+    transform: translateY(1px);
   }
 }
 
@@ -250,7 +282,11 @@ button:active {
   right: 8px;
   top: 8px;
   border-radius: 2.5% !important;
-  color: grey !important;
+  color: $accentColor !important;
+  transition: color 150ms ease;
+  &:hover {
+    color: $accentColorHover !important;
+  }
 }
 
 // Dialog is used fro useful controls window
@@ -268,6 +304,9 @@ button:active {
   justify-content: space-between;
   p {
     font-size: 16px;
+    font-weight: 500;
+    color: lighten($accentColor, 30%);
+    letter-spacing: 0.05em;
   }
 }
 
@@ -282,7 +321,7 @@ button:active {
 
 // inventory slots
 .inventory-slot {
-  background-color: $secondaryColor;
+  background-color: rgba($accentColor, 0.08);
   background-repeat: no-repeat;
   background-position: center;
   border-radius: 2.5%;
@@ -290,20 +329,28 @@ button:active {
   position: relative;
   background-size: 7vh;
   color: $textColor;
-  border-color: rgba(0, 0, 0, 0.2);
-  border-style: inset;
-  border-width: 1px;
+  border: 1px solid rgba($accentColor, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+  transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  &:hover {
+    border-color: rgba($accentColor, 0.65);
+    box-shadow: inset 0 0 0 1px rgba($accentColor, 0.55), 0 4px 12px rgba($accentColor, 0.2);
+    background-color: rgba($accentColor, 0.14);
+  }
 }
 
 .inventory-slot-label-box {
-  background-color: $mainColor;
-  color: $textColor;
+  background-color: rgba($accentColor, 0.85);
+  color: #fff;
   text-align: center;
   border-bottom-left-radius: 0.25vh;
   border-bottom-right-radius: 0.25vh;
-  border-top-color: rgba(0, 0, 0, 0.2);
+  border-top-color: rgba($accentColor, 0.35);
   border-top-style: inset;
   border-top-width: 1px;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.2);
 }
 
 .inventory-slot-label-text {
@@ -312,20 +359,23 @@ button:active {
   overflow: hidden;
   text-overflow: ellipsis;
   padding: 2px 3px;
-  font-weight: 400;
+  font-weight: 500;
   font-family: $mainFont;
   font-size: 12px;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .inventory-slot-number {
-  background-color: white;
-  color: black;
+  background-color: $accentColor;
+  color: #fff;
   height: 12px;
   border-top-left-radius: 0.25vh;
   border-bottom-right-radius: 0.25vh;
   padding: 3px;
   font-size: 12px;
   font-family: $mainFont;
+  box-shadow: 0 4px 8px rgba($accentColor, 0.25);
 }
 
 .item-slot-wrapper {
@@ -395,9 +445,10 @@ button:active {
   color: $textColor;
   font-family: $mainFont;
   border-radius: 4px;
-  border-color: rgba(0, 0, 0, 0.2);
-  border-style: inset;
-  border-width: 1px;
+  border: 1px solid rgba($accentColor, 0.25);
+  box-shadow: 0 12px 24px rgba($accentColor, 0.22);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   p {
     font-size: 12px;
     font-weight: 400;
@@ -411,7 +462,9 @@ button:active {
   align-items: center;
   p {
     font-size: 15px;
-    font-weight: 400;
+    font-weight: 500;
+    color: lighten($accentColor, 30%);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   }
 }
 
@@ -422,9 +475,11 @@ button:active {
   justify-content: center;
   svg {
     padding-right: 3px;
+    fill: $accentColor;
   }
   p {
     font-size: 14px;
+    color: lighten($accentColor, 20%);
   }
 }
 
@@ -483,17 +538,19 @@ button:active {
 
 .item-notification-action-box {
   width: 100%;
-  color: $textColor;
-  background-color: $secondaryColor;
+  color: #fff;
+  background-color: rgba($accentColor, 0.9);
   text-transform: uppercase;
   text-align: center;
   border-top-left-radius: 0.25vh;
   border-top-right-radius: 0.25vh;
   font-family: $mainFont;
+  box-shadow: 0 6px 14px rgba($accentColor, 0.3);
   p {
     font-size: 11px;
     padding: 2px;
     font-weight: 600;
+    letter-spacing: 0.08em;
   }
 }
 
