@@ -16,6 +16,8 @@ import { closeTooltip, openTooltip } from '../../store/tooltip';
 import { openContextMenu } from '../../store/contextMenu';
 import { useMergeRefs } from '@floating-ui/react';
 
+const DROP_HOVER_BORDER = '1px dashed rgba(0, 81, 157, 0.65)';
+
 interface SlotProps {
   inventoryId: Inventory['id'];
   inventoryType: Inventory['type'];
@@ -132,7 +134,8 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
             : undefined,
         opacity: isDragging ? 0.4 : 1.0,
         backgroundImage: `url(${item?.name ? getItemUrl(item as SlotWithItem) : 'none'}`,
-        border: isOver ? '1px dashed rgba(255,255,255,0.4)' : '',
+        border: isOver ? DROP_HOVER_BORDER : '',
+        boxShadow: isOver ? '0 0 0 1px rgba(0, 81, 157, 0.45)' : undefined,
       }}
     >
       {isSlotWithItem(item) && (

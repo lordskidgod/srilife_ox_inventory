@@ -14,10 +14,9 @@ const colorMixer = (rgbA: number[], rgbB: number[], amountToMix: number) => {
 };
 
 const COLORS = {
-  // Colors used - https://materialui.co/flatuicolors
-  primaryColor: [231, 76, 60], // Red (Pomegranate)
-  secondColor: [39, 174, 96], // Green (Nephritis)
-  accentColor: [211, 84, 0], // Orange (Oragne)
+  primaryColor: [231, 76, 60], // Alert - Pomegranate
+  secondColor: [0, 81, 157], // Accent base - Deep Azure (#00519d)
+  accentColor: [27, 126, 208], // Accent highlight - Brighter Azure
 };
 
 const WeightBar: React.FC<{ percent: number; durability?: boolean }> = ({ percent, durability }) => {
